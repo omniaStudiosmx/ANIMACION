@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini ISS Mimic — Unidad 2: Construcción</title>
+  <style>
+    :root {
+      --bg: #120814;
+      --card: #221026;
+      --accent: #ff4fa3;
+      --accent2: #ff9ed2;
+      --text: #fff5fa;
+      --muted: #d9a9c2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #361233, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background: rgba(18, 8, 20, 0.85);
+      border-bottom: 1px solid rgba(255, 158, 210, 0.14);
+    }
+    .brand { font-weight: 700; color: var(--accent2); letter-spacing: 0.5px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      background: var(--accent);
+      color: #1c0514;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    button:hover { transform: translateY(-1px); opacity: 0.95; }
+    button.secondary { background: #381838; color: var(--text); border: 1px solid rgba(255, 158, 210, 0.22); }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .stage {
+      width: 100%;
+      max-width: 1120px;
+      background: rgba(34, 16, 38, 0.92);
+      border: 1px solid rgba(255, 79, 163, 0.35);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Animaciones de entrada */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(22px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-in { animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .intro-box { text-align: center; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 79, 163, 0.18);
+      color: var(--accent2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 158, 210, 0.4);
+    }
+    h1 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.2; margin-bottom: 12px; }
+    .subtitle { color: var(--muted); font-size: 1.1rem; margin-bottom: 28px; }
+
+    .maestros-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 660px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .maestro-item {
+      background: #2e1534;
+      border-left: 5px solid var(--accent);
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .scene-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .scene-grid { grid-template-columns: 1fr; } }
+
+    .steps { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .steps li {
+      background: #2b1331;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 158, 210, 0.14);
+      font-size: 0.98rem;
+      line-height: 1.4;
+    }
+
+    .app-preview {
+      background: #180b1c;
+      border: 1px solid rgba(255, 158, 210, 0.35);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #33163b;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+    .app-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--accent2);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .narration-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(255, 79, 163, 0.12);
+      border-radius: 10px;
+      color: #ffe3f1;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    footer {
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(18, 8, 20, 0.85);
+      border-top: 1px solid rgba(255, 158, 210, 0.14);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">MINI ISS MIMIC • UNIDAD 2</div>
+    <div class="controls">
+      <button id="btnStart">▶ Iniciar</button>
+      <button class="secondary" id="btnPrev">◀ Anterior</button>
+      <button class="secondary" id="btnNext">Siguiente ▶</button>
+      <button class="secondary" id="btnStop">⏹ Detener</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage" id="stage"></div>
+  </main>
+
+  <footer>
+    <span id="stepCounter">Escena 1</span>
+    <span>Voz femenina IA (es-MX / es-ES) • DFIE IPN • Agosto 2026</span>
+  </footer>
+
+  <script>
+    const PROJECT = {
+      title: "Mini ISS Mimic: Réplica de la Estación Espacial Internacional",
+      subtitle: "Unidad 2: Construcción, diseño 3D, laminado y ensamble modular",
+      maestros: [
+        "Dra. Liz Rocío Esperanza Escobar Moreno",
+        "Mtro. Sergio Solís García",
+        "Mtro. Daniel Rigel Meza Díaz"
+      ]
+    };
+
+    const SCENES = [
+      {
+        type: "intro_project",
+        title: PROJECT.title,
+        subtitle: PROJECT.subtitle,
+        narration: "Mini ISS Mimic, Réplica de la Estación Espacial Internacional."
+      },
+      {
+        type: "intro_maestro",
+        index: 0,
+        narration: "Docentes a cargo Doctora Liz Rocío Esperanza Escobar Moreno."
+      },
+      {
+        type: "intro_maestro",
+        index: 1,
+        narration: "Maestro Sergio Solís García."
+      },
+      {
+        type: "intro_maestro",
+        index: 2,
+        narration: "Maestro Daniel Rigel Meza Díaz."
+      },
+      {
+        type: "step",
+        badge: "Proceso de ingeniería e Impresión 3D",
+        heading: "Proceso de ingeniería y actividades iniciales",
+        appName: "Impresión 3D",
+        appDesc: "Fabricación de piezas con impresión 3D.",
+        url: "",
+        steps: [
+          "Aplicar impresión 3D para manufacturar las piezas del proyecto."
+        ],
+        narration: "Elaborar una pieza en tinkercad para poder imprimirla en una impresora 3D."
+      },
+      {
+        type: "step",
+        badge: "Paso 2 • Plataforma Tinkercad",
+        heading: "Registro y creación de un Diseño 3D",
+        appName: "Autodesk Tinkercad",
+        appDesc: "Plataforma gratuita en línea de Autodesk para diseñar modelos 3D y simular circuitos electrónicos; a la derecha podrás encontrar el link de la aplicación oficial y a continuación los pasos a seguir.",
+        url: "https://www.tinkercad.com/",
+        steps: [
+          "Ingresar a https://www.tinkercad.com/ y hacer clic en Registrarse o Iniciar sesión.",
+          "Elegir la opción correspondiente (profesores, estudiante o cuenta personal).",
+          "Abrir el espacio Tus diseños, elegir + Crear y seleccionar Diseño 3D."
+        ],
+        narration: "Tinkercad es la plataforma gratuita en línea de Autodesk para modelado 3D y circuitos. Entra a tinkercad.com, regístrate o inicia sesión, ve a Tus diseños, haz clic en Crear y elige Diseño 3D."
+      },
+      {
+        type: "step",
+        badge: "Paso 3 • Modelado en Tinkercad",
+        heading: "Construcción y exportación del 'Llavero'",
+        appName: "Editor 3D de Tinkercad — Llavero",
+        appDesc: "Modelado geométrico paso a paso en Tinkercad y exportación del archivo listo para impresión 3D.",
+        url: "https://www.tinkercad.com/",
+        steps: [
+          "Renombrar el proyecto a 'Llavero' y usar el cubo de vistas para navegar.",
+          "Arrastrar un cubo rojo (Longitud 70, Anchura 20, Altura 5), duplicarlo 3 veces y ajustar el rectángulo central a 5 mm de ancho por 7 mm de alto.",
+          "Insertar cubo (45 x 5 x 7 mm), duplicar la barra y acomodar en los extremos.",
+          "En vista lateral izquierda: insertar cilindro, rotar -90°, ajustar (15 mm largo x 5 mm) y unir revisando con zoom y cubo de vistas.",
+          "En vista frontal: insertar cilindro rotado -90° (20 mm x 2.30 mm), cambiar a rojo, atravesar el otro cilindro, convertir a Hueco y aplicar Grupo de unión.",
+          "En vista superior: agregar 'ISS MIMIC', cambiar todo a gris, agrupar y Exportar como .STL."
+        ],
+        narration: "Renombra el proyecto como Llavero. Coloca un cubo de 70 por 20 por 5, duplícalo tres veces y ajusta el centro a 5 por 7 milímetros. Agrega un cubo de 45 por 5 por 7, duplica la barra y coloca en los extremos. Desde la vista lateral izquierda, inserta un cilindro, rótalo menos 90 grados, ajústalo a 15 por 5 milímetros y únelo. En vista frontal, coloca otro cilindro rotado menos 90 grados de 20 por 2.30 milímetros, píntalo de rojo, cámbialo a Hueco y únelo para perforar. En vista superior, pon las letras ISS MIMIC, cambia todo a gris, agrupa y exporta en formato STL."
+      },
+      {
+        type: "step",
+        badge: "Paso 4 • Laminado e Impresión 3D",
+        heading: "Slicing en Ultimaker Cura e impresión en SD",
+        appName: "UltiMaker Cura — Preparar / Vista previa",
+        appDesc: "El laminado o slicing divide el modelo 3D en capas horizontales para generar el archivo G-Code con velocidad, temperatura, soportes y relleno.",
+        url: "https://ultimaker.com/software/ultimaker-cura/",
+        steps: [
+          "Buscar Ultimaker Cura, descargar gratis para Windows (UltiMaker Cura 5.11.0) e instalar.",
+          "Seleccionar la impresora y arrastrar el archivo .STL al panel de trabajo.",
+          "Ajustar rotación, aplanar superficie, configurar ajustes de impresión (soporte tipo Árbol) y Guardar en disco (*.gcode).",
+          "Pasar el archivo a una memoria SD e iniciar la impresión desde la pantalla táctil."
+        ],
+        narration: "El laminado o slicing divide el modelo en capas para generar el G-Code. Descarga e instala Ultimaker Cura para Windows, que se encuentra del lado derecho, selecciona tu impresora, arrastra el archivo STL, ajusta rotación y superficie, activa los soportes en árbol, guarda en disco como G-Code, pásalo a tu memoria SD e inicia la impresión en la pantalla táctil."
+      },
+      {
+        type: "step",
+        badge: "Paso 5 • Actividad y Ensamble",
+        heading: "Archivos Mini ISS Mimic, Actividad 1 y Ensamble modular",
+        appName: "GitHub ISS Mimic — EXTRAs/Mini/3D_Printing",
+        appDesc: "Descarga de archivos .stl en carpetas Truss_S1 y Truss_S0, manufactura de 3 piezas y ensamble modular con lima y tornillos.",
+        url: "https://github.com/ISS-Mimic/Mimic/tree/main/EXTRAs/Mini/3D_Printing",
+        steps: [
+          "Descargar desde GitHub: 0p5_Mimic_truss_1.stl (carpeta Truss_S1) y 0p5_Mimic_trussS0.stl (carpeta Truss_S0).",
+          "Actividad 1: configurar impresora, laminar e imprimir (3 piezas en total) y entregar documento con datos y fotos en vistas lateral, frontal y superior.",
+          "Ensamble modular: retirar soportes y excedentes, detallar con lima y sujetar con tornillos."
+        ],
+        narration: "Entra al repositorio de GitHub y descarga los archivos STL de las carpetas N1 y N0. En la Actividad 1, lamina e imprime hasta completar tres piezas en total y entrega tus datos con fotos en vistas lateral, frontal y superior. Por último, en el ensamble modular, retira soportes y excedentes, lima cada pieza y sujétalas con tornillos."
+      }
+    ];
+
+    let current = 0;
+    let autoPlay = false;
+    const stage = document.getElementById("stage");
+    const counter = document.getElementById("stepCounter");
+
+    function pickFemaleVoice() {
+      const voices = speechSynthesis.getVoices();
+      const esVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("es"));
+      const femaleHints = ["female", "mujer", "paulina", "dalia", "sabina", "lucia", "sofia", "helena", "mia", "elena"];
+      return (
+        esVoices.find(v => femaleHints.some(h => v.name.toLowerCase().includes(h))) ||
+        esVoices[0] ||
+        null
+      );
+    }
+
+    function speak(text, onEnd) {
+      speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-MX";
+      utter.rate = 1.02;
+      const v = pickFemaleVoice();
+      if (v) utter.voice = v;
+      utter.onend = () => { if (onEnd) onEnd(); };
+      speechSynthesis.speak(utter);
+    }
+
+    function render() {
+      const s = SCENES[current];
+      counter.textContent = `Escena ${current + 1} de ${SCENES.length}`;
+
+      if (s.type === "intro_project") {
+        stage.innerHTML = `
+          <div class="intro-box anim-in">
+            <div class="badge">Nombre del Proyecto</div>
+            <h1>${s.title}</h1>
+            <p class="subtitle">${s.subtitle}</p>
+          </div>
+        `;
+      } else if (s.type === "intro_maestro") {
+        const itemsHtml = PROJECT.maestros
+          .slice(0, s.index + 1)
+          .map((m, idx) => `<div class="maestro-item anim-in">${idx + 1}. ${m}</div>`)
+          .join("");
+        stage.innerHTML = `
+          <div class="intro-box anim-in">
+            <div class="badge">Presentan</div>
+            <h1>${PROJECT.title}</h1>
+            <p class="subtitle">Docentes responsables</p>
+            <div class="maestros-list">${itemsHtml}</div>
+          </div>
+        `;
+      } else {
+        const lis = s.steps.map(item => `<li>${item}</li>`).join("");
+        const linkHtml = s.url
+          ? `<a class="app-link" href="${s.url}" target="_blank" rel="noopener">Abrir página / aplicación real ↗</a>`
+          : "";
+        stage.innerHTML = `
+          <div class="scene-grid anim-in">
+            <div>
+              <div class="badge">${s.badge}</div>
+              <h2>${s.heading}</h2>
+              <ul class="steps">${lis}</ul>
+            </div>
+            <div class="app-preview">
+              <div class="app-topbar">
+                <span>${s.appName}</span>
+                <span>Vista actual</span>
+              </div>
+              <p style="color: var(--muted); line-height: 1.5;">${s.appDesc}</p>
+              ${linkHtml}
+              <div class="narration-box"><strong>Voz IA:</strong> ${s.narration}</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function go(nextIdx, withVoice = false) {
+      if (nextIdx < 0 || nextIdx >= SCENES.length) {
+        autoPlay = false;
+        return;
+      }
+      current = nextIdx;
+      render();
+      if (withVoice) {
+        speak(SCENES[current].narration, () => {
+          if (autoPlay && current + 1 < SCENES.length) {
+            go(current + 1, true);
+          }
+        });
+      }
+    }
+
+    document.getElementById("btnStart").addEventListener("click", () => {
+      autoPlay = true;
+      go(current, true);
+    });
+    document.getElementById("btnNext").addEventListener("click", () => {
+      go(current + 1, autoPlay);
+    });
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      go(current - 1, autoPlay);
+    });
+    document.getElementById("btnStop").addEventListener("click", () => {
+      autoPlay = false;
+      speechSynthesis.cancel();
+    });
+
+    speechSynthesis.onvoiceschanged = () => {};
+    render();
+  </script>
+</body>
+</html>
