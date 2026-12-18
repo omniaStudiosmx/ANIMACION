@@ -275,6 +275,7 @@
     }
 
     /* ASISTENTE VIRTUAL */
+
     .chat-launcher {
       position: fixed;
       right: 22px;
@@ -525,6 +526,7 @@
 
   <header>
     <div class="brand">MINI ISS MIMIC • UNIDAD 2</div>
+
     <div class="controls">
       <button id="btnStart">▶ Iniciar</button>
       <button class="secondary" id="btnPrev">◀ Anterior</button>
@@ -543,16 +545,21 @@
   </footer>
 
   <!-- BOTÓN DEL ASISTENTE -->
+
   <button class="chat-launcher" id="chatLauncher" title="Consultar al asistente">✦</button>
 
   <!-- VENTANA DEL CHAT -->
+
   <section class="chat-window" id="chatWindow">
+
     <div class="chat-header">
       <div class="bot-avatar">✦</div>
+
       <div class="bot-info">
         <strong>Asistente Mini ISS</strong>
         <small><span class="online-dot"></span>Asistente virtual educativo</small>
       </div>
+
       <button class="chat-close" id="chatClose">×</button>
     </div>
 
@@ -561,11 +568,13 @@
     </div>
 
     <div class="chat-messages" id="chatMessages">
+
       <div class="message bot">¡Hola! Soy el asistente virtual de Mini ISS Mimic. ✨
 
 Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver dudas sobre diseño 3D e impresión 3D y preparar guías sencillas.
 
 ¿Qué te gustaría aprender hoy?</div>
+
     </div>
 
     <div class="typing" id="typing">
@@ -587,12 +596,20 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
     <div class="chat-note">
       Asistente educativo simulado. Verifica los datos técnicos antes de aplicarlos.
     </div>
+
   </section>
 
   <script>
+
+    /* ==================================
+       INFORMACIÓN DEL PROYECTO
+    ================================== */
+
     const PROJECT = {
       title: "Mini ISS Mimic: Réplica de la Estación Espacial Internacional",
+
       subtitle: "Unidad 2: Construcción, diseño 3D, laminado y ensamble modular",
+
       maestros: [
         "Dra. Liz Rocío Esperanza Escobar Moreno",
         "Dr. Sergio Solís García",
@@ -600,28 +617,38 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
       ]
     };
 
+
+    /* ==================================
+       ESCENAS
+    ================================== */
+
     const SCENES = [
+
       {
         type: "intro_project",
         title: PROJECT.title,
         subtitle: PROJECT.subtitle,
-        narration: "Mini ISS Mimic, Réplica de la Estación Espacial Internacional."
+        narration: "Mini ISS Mimic, réplica de la Estación Espacial Internacional."
       },
+
       {
         type: "intro_doctora",
         index: 0,
-        narration: "Docentes a cargo Doctora Liz Rocío Esperanza Escobar Moreno."
+        narration: "Docente a cargo: Doctora Liz Rocío Esperanza Escobar Moreno."
       },
+
       {
         type: "intro_doctor",
         index: 1,
         narration: "Doctor Sergio Solís García."
       },
+
       {
         type: "intro_maestro",
         index: 2,
         narration: "Maestro Daniel Rigel Meza Díaz."
       },
+
       {
         type: "step",
         badge: "Proceso de ingeniería e Impresión 3D",
@@ -634,14 +661,15 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
         steps: [
           "Aplicar impresión 3D para manufacturar las piezas del proyecto."
         ],
-        narration: "Elaborar una pieza en tinkercad para poder imprimirla en una impresora 3D."
+        narration: "Elaborar una pieza en Tinkercad para poder imprimirla en una impresora 3D."
       },
+
       {
         type: "step",
         badge: "Paso 2 • Plataforma Tinkercad",
         heading: "Registro y creación de un Diseño 3D",
         appName: "Autodesk Tinkercad",
-        appDesc: "Plataforma gratuita en línea de Autodesk para diseñar modelos 3D y simular circuitos electrónicos; a la derecha podrás encontrar el link de la aplicación oficial y a continuación los pasos a seguir.",
+        appDesc: "Plataforma gratuita en línea de Autodesk para diseñar modelos 3D y simular circuitos electrónicos. A la derecha podrás encontrar el enlace de la aplicación oficial y a continuación los pasos a seguir.",
         image: "tinkercad.png",
         imageAlt: "Interfaz de Autodesk Tinkercad",
         url: "https://www.tinkercad.com/",
@@ -652,25 +680,27 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
         ],
         narration: "Tinkercad es la plataforma gratuita en línea de Autodesk para modelado 3D y circuitos. Entra a tinkercad.com, regístrate o inicia sesión, ve a Tus diseños, haz clic en Crear y elige Diseño 3D."
       },
+
       {
         type: "step",
         badge: "Paso 3 • Modelado en Tinkercad",
-        heading: "Construcción y exportación del 'Llavero'",
+        heading: "Construcción y exportación del Llavero",
         appName: "Editor 3D de Tinkercad — Llavero",
         appDesc: "Modelado geométrico paso a paso en Tinkercad y exportación del archivo listo para impresión 3D.",
         image: "llavero-3d.png",
         imageAlt: "Diseño 3D del llavero ISS Mimic en Tinkercad",
         url: "https://www.tinkercad.com/",
         steps: [
-          "Renombrar el proyecto a 'Llavero' y usar el cubo de vistas para navegar.",
+          "Renombrar el proyecto a Llavero y usar el cubo de vistas para navegar.",
           "Arrastrar un cubo rojo (Longitud 70, Anchura 20, Altura 5), duplicarlo 3 veces y ajustar el rectángulo central a 5 mm de ancho por 7 mm de alto.",
           "Insertar cubo (45 x 5 x 7 mm), duplicar la barra y acomodar en los extremos.",
           "En vista lateral izquierda: insertar cilindro, rotar -90°, ajustar (15 mm largo x 5 mm) y unir revisando con zoom y cubo de vistas.",
           "En vista frontal: insertar cilindro rotado -90° (20 mm x 2.30 mm), cambiar a rojo, atravesar el otro cilindro, convertir a Hueco y aplicar Grupo de unión.",
-          "En vista superior: agregar 'ISS MIMIC', cambiar todo a gris, agrupar y Exportar como .STL."
+          "En vista superior: agregar ISS MIMIC, cambiar todo a gris, agrupar y Exportar como .STL."
         ],
-        narration: "Renombra el proyecto como Llavero. Coloca un cubo de 70 por 20 por 5, duplícalo tres veces y ajusta el centro a 5 por 7 milímetros. Agrega un cubo de 45 por 5 por 7, duplica la barra y coloca en los extremos. Desde la vista lateral izquierda, inserta un cilindro, rótalo menos 90 grados, ajústalo a 15 por 5 milímetros y únelo. En vista frontal, coloca otro cilindro rotado menos 90 grados de 20 por 2.30 milímetros, píntalo de rojo, cámbialo a Hueco y únelo para perforar. En vista superior, pon las letras ISS MIMIC, cambia todo a gris, agrupa y exporta en formato STL."
+        narration: "Renombra el proyecto como Llavero. Coloca un cubo de setenta por veinte por cinco milímetros, duplícalo tres veces y ajusta el centro a cinco por siete milímetros. Agrega un cubo de cuarenta y cinco por cinco por siete milímetros, duplica la barra y coloca las piezas en los extremos. Desde la vista lateral izquierda, inserta un cilindro, rótalo menos noventa grados, ajústalo a quince por cinco milímetros y únelo. En vista frontal, coloca otro cilindro rotado menos noventa grados de veinte por dos punto treinta milímetros, píntalo de rojo, cámbialo a Hueco y únelo para perforar. En vista superior, pon las letras ISS MIMIC, cambia todo a gris, agrupa y exporta en formato STL."
       },
+
       {
         type: "step",
         badge: "Paso 4 • Laminado e Impresión 3D",
@@ -686,14 +716,15 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
           "Ajustar rotación, aplanar superficie, configurar ajustes de impresión (soporte tipo Árbol) y Guardar en disco (*.gcode).",
           "Pasar el archivo a una memoria SD e iniciar la impresión desde la pantalla táctil."
         ],
-        narration: "El laminado o slicing divide el modelo en capas para generar el G-Code. Descarga e instala Ultimaker Cura para Windows, que se encuentra del lado derecho, selecciona tu impresora, arrastra el archivo STL, ajusta rotación y superficie, activa los soportes en árbol, guarda en disco como G-Code, pásalo a tu memoria SD e inicia la impresión en la pantalla táctil."
+        narration: "El laminado o slicing divide el modelo en capas para generar el G-Code. Descarga e instala Ultimaker Cura para Windows, selecciona tu impresora, arrastra el archivo STL, ajusta la rotación y la superficie, activa los soportes en árbol, guarda en disco como G-Code, pásalo a tu memoria SD e inicia la impresión en la pantalla táctil."
       },
+
       {
         type: "step",
         badge: "Paso 5 • Actividad y Ensamble",
         heading: "Archivos Mini ISS Mimic, Actividad 1 y Ensamble modular",
         appName: "GitHub ISS Mimic — EXTRAs/Mini/3D_Printing",
-        appDesc: "Descarga de archivos .stl en carpetas Truss_S1 y Truss_S0, manufactura de 3 piezas y ensamble modular con lima y tornillos.",
+        appDesc: "Descarga de archivos .STL en carpetas Truss_S1 y Truss_S0, manufactura de 3 piezas y ensamble modular con lima y tornillos.",
         image: "ensamble-iss.png",
         imageAlt: "Archivos STL y ensamble modular de Mini ISS Mimic",
         url: "https://github.com/ISS-Mimic/Mimic/tree/main/EXTRAs/Mini/3D_Printing",
@@ -702,9 +733,15 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
           "Actividad 1: configurar impresora, laminar e imprimir (3 piezas en total) y entregar documento con datos y fotos en vistas lateral, frontal y superior.",
           "Ensamble modular: retirar soportes y excedentes, detallar con lima y sujetar con tornillos."
         ],
-        narration: "Entra al repositorio de GitHub y descarga los archivos STL de las carpetas N1 y N0. En la Actividad 1, lamina e imprime hasta completar tres piezas en total y entrega tus datos con fotos en vistas lateral, frontal y superior. Por último, en el ensamble modular, retira soportes y excedentes, lima cada pieza y sujétalas con tornillos."
+        narration: "Entra al repositorio de GitHub y descarga los archivos STL de las carpetas Truss S1 y Truss S0. En la Actividad 1, lamina e imprime hasta completar tres piezas en total y entrega tus datos con fotografías en vistas lateral, frontal y superior. Por último, en el ensamble modular, retira soportes y excedentes, lima cada pieza y sujétalas con tornillos."
       }
+
     ];
+
+
+    /* ==================================
+       VARIABLES PRINCIPALES
+    ================================== */
 
     let current = 0;
     let autoPlay = false;
@@ -713,8 +750,13 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
     const stage = document.getElementById("stage");
     const counter = document.getElementById("stepCounter");
 
-    /* IMÁGENES */
+
+    /* ==================================
+       IMÁGENES
+    ================================== */
+
     function renderMediaBlock(src, altText) {
+
       const safeSrc = src || "";
       const safeAlt = altText || "Imagen de la escena";
 
@@ -722,128 +764,300 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
         <div class="media-frame">
           ${
             safeSrc
-              ? `<img src="${safeSrc}" alt="${safeAlt}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                 <div class="media-placeholder" style="display:none;">
-                   No se encontró <code>${safeSrc}</code>.<br/>
-                   Revisa que el archivo esté en esa carpeta y tenga el mismo nombre.
-                 </div>`
-              : `<div class="media-placeholder">
-                   Sin imagen asignada.<br/>
-                   Agrega la ruta en <code>image</code>.
-                 </div>`
+              ? `
+                <img
+                  src="${safeSrc}"
+                  alt="${safeAlt}"
+                  onerror="
+                    this.style.display='none';
+                    this.nextElementSibling.style.display='block';
+                  "
+                />
+
+                <div class="media-placeholder" style="display:none;">
+                  No se encontró <code>${safeSrc}</code>.<br/>
+                  Revisa que el archivo esté en esa carpeta y tenga el mismo nombre.
+                </div>
+              `
+              : `
+                <div class="media-placeholder">
+                  Sin imagen asignada.<br/>
+                  Agrega la ruta en <code>image</code>.
+                </div>
+              `
           }
         </div>
       `;
     }
 
-    /* VOZ */
+
+    /* ==================================
+       SISTEMA DE VOZ MEJORADO
+    ================================== */
+
     function pickFemaleVoice() {
+
       const voices = speechSynthesis.getVoices();
+
       const esVoices = voices.filter(v =>
         v.lang && v.lang.toLowerCase().startsWith("es")
       );
 
       const femaleHints = [
-        "female", "mujer", "paulina", "dalia", "sabina",
-        "lucia", "sofia", "helena", "mia", "elena"
+        "female",
+        "mujer",
+        "paulina",
+        "dalia",
+        "sabina",
+        "lucia",
+        "sofia",
+        "helena",
+        "mia",
+        "elena"
       ];
 
       return (
         esVoices.find(v =>
-          femaleHints.some(h => v.name.toLowerCase().includes(h))
+          femaleHints.some(h =>
+            v.name.toLowerCase().includes(h)
+          )
+        ) ||
+        esVoices.find(v =>
+          v.lang.toLowerCase() === "es-mx"
         ) ||
         esVoices[0] ||
         null
       );
     }
 
+
     function speak(text, onEnd) {
+
       const token = ++speakToken;
 
       speechSynthesis.cancel();
 
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "es-MX";
-      utter.rate = 1.02;
+      // Dividir el texto en fragmentos para evitar cortes.
+      const words = text.trim().split(/\s+/);
 
-      const voice = pickFemaleVoice();
-      if (voice) utter.voice = voice;
+      const chunks = [];
+      let chunk = "";
 
-      utter.onend = () => {
-        if (token === speakToken && onEnd) onEnd();
-      };
+      words.forEach(word => {
 
-      utter.onerror = () => {
-        if (token === speakToken && onEnd) onEnd();
-      };
+        const candidate = (chunk + " " + word).trim();
 
-      speechSynthesis.speak(utter);
+        if (candidate.length > 180 && chunk) {
+          chunks.push(chunk.trim());
+          chunk = word;
+        } else {
+          chunk = candidate;
+        }
+
+        // Respetar los finales de oración.
+        if (/[.!?]$/.test(word)) {
+          if (chunk.trim()) {
+            chunks.push(chunk.trim());
+          }
+          chunk = "";
+        }
+
+      });
+
+      if (chunk.trim()) {
+        chunks.push(chunk.trim());
+      }
+
+      let index = 0;
+
+      function speakNext() {
+
+        if (token !== speakToken) return;
+
+        if (index >= chunks.length) {
+
+          if (onEnd) {
+            onEnd();
+          }
+
+          return;
+        }
+
+        const utter = new SpeechSynthesisUtterance(chunks[index]);
+
+        utter.lang = "es-MX";
+        utter.rate = 0.95;
+        utter.pitch = 1;
+
+        const voice = pickFemaleVoice();
+
+        if (voice) {
+          utter.voice = voice;
+        }
+
+        utter.onend = () => {
+
+          if (token !== speakToken) return;
+
+          index++;
+
+          // Pequeña pausa entre fragmentos.
+          setTimeout(() => {
+            speakNext();
+          }, 120);
+
+        };
+
+        utter.onerror = () => {
+
+          if (token !== speakToken) return;
+
+          index++;
+
+          speakNext();
+
+        };
+
+        speechSynthesis.speak(utter);
+      }
+
+      speakNext();
     }
 
-    /* NOMBRE DE LA ESCENA */
+
+    /* ==================================
+       NOMBRE DE LA ESCENA
+    ================================== */
+
     function sceneName() {
+
       const s = SCENES[current];
 
       if (s.type === "intro_project") {
         return "Presentación del proyecto";
       }
 
-      if (s.type === "intro_maestro") {
+      if (
+        s.type === "intro_doctora" ||
+        s.type === "intro_doctor" ||
+        s.type === "intro_maestro"
+      ) {
         return "Presentación de docentes";
       }
 
       return s.heading;
     }
 
-    /* ACTUALIZAR EL CONTENIDO */
+
+    /* ==================================
+       ACTUALIZAR CONTENIDO
+    ================================== */
+
     function render() {
+
       const s = SCENES[current];
 
-      counter.textContent = `Escena ${current + 1} de ${SCENES.length}`;
+      counter.textContent =
+        `Escena ${current + 1} de ${SCENES.length}`;
+
+
+      // PRESENTACIÓN DEL PROYECTO
 
       if (s.type === "intro_project") {
+
         stage.innerHTML = `
           <div class="intro-box anim-in">
+
             <div class="badge">Nombre del Proyecto</div>
+
             <h1>${s.title}</h1>
+
             <p class="subtitle">${s.subtitle}</p>
+
           </div>
         `;
-      } else if (s.type === "intro_maestro") {
-        const itemsHtml = PROJECT.maestros
-          .slice(0, s.index + 1)
-          .map((m, idx) =>
-            `<div class="maestro-item anim-in">${idx + 1}. ${m}</div>`
-          )
+
+      }
+
+
+      // PRESENTACIÓN INDIVIDUAL DE DOCENTES
+
+      else if (
+        s.type === "intro_doctora" ||
+        s.type === "intro_doctor" ||
+        s.type === "intro_maestro"
+      ) {
+
+        const nombre = PROJECT.maestros[s.index];
+
+        stage.innerHTML = `
+          <div class="intro-box anim-in">
+
+            <div class="badge">Presentación de docentes</div>
+
+            <h1>${PROJECT.title}</h1>
+
+            <p class="subtitle">Docente responsable</p>
+
+            <div class="maestros-list">
+
+              <div class="maestro-item anim-in">
+                ${nombre}
+              </div>
+
+            </div>
+
+          </div>
+        `;
+
+      }
+
+
+      // ESCENAS DE CONSTRUCCIÓN
+
+      else if (s.type === "step") {
+
+        const lis = s.steps
+          .map(item => `<li>${item}</li>`)
           .join("");
 
-        stage.innerHTML = `
-          <div class="intro-box anim-in">
-            <div class="badge">Presentan</div>
-            <h1>${PROJECT.title}</h1>
-            <p class="subtitle">Docentes responsables</p>
-            <div class="maestros-list">${itemsHtml}</div>
-          </div>
-        `;
-      } else {
-        const lis = s.steps.map(item => `<li>${item}</li>`).join("");
-
         const linkHtml = s.url
-          ? `<a class="app-link" href="${s.url}" target="_blank" rel="noopener">Abrir página / aplicación real ↗</a>`
+          ? `
+            <a
+              class="app-link"
+              href="${s.url}"
+              target="_blank"
+              rel="noopener"
+            >
+              Abrir página / aplicación real ↗
+            </a>
+          `
           : "";
 
         stage.innerHTML = `
+
           <div class="scene-grid anim-in">
+
             <div>
+
               <div class="badge">${s.badge}</div>
+
               <h2>${s.heading}</h2>
-              <ul class="steps">${lis}</ul>
+
+              <ul class="steps">
+                ${lis}
+              </ul>
+
             </div>
 
             <div class="app-preview">
+
               <div class="app-topbar">
+
                 <span>${s.appName}</span>
+
                 <span>Vista actual</span>
+
               </div>
 
               ${renderMediaBlock(s.image, s.imageAlt)}
@@ -855,62 +1069,118 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
               ${linkHtml}
 
               <div class="narration-box">
-                <strong>Voz IA:</strong> ${s.narration}
+
+                <strong>Voz IA:</strong>
+                ${s.narration}
+
               </div>
+
             </div>
+
           </div>
+
         `;
+
       }
+
 
       document.getElementById("chatContext").textContent =
         "Contexto actual: " + sceneName();
+
     }
 
-    /* CAMBIAR DE ESCENA */
+
+    /* ==================================
+       CAMBIAR DE ESCENA
+    ================================== */
+
     function go(nextIdx, withVoice = false) {
+
       if (nextIdx < 0 || nextIdx >= SCENES.length) {
+
         autoPlay = false;
         return;
+
       }
 
       current = nextIdx;
+
       render();
 
       if (withVoice) {
+
         speak(SCENES[current].narration, () => {
+
           if (autoPlay && current + 1 < SCENES.length) {
+
             go(current + 1, true);
+
           } else {
+
             autoPlay = false;
+
           }
+
         });
+
       }
+
     }
 
+
+    /* ==================================
+       BOTONES DE NAVEGACIÓN
+    ================================== */
+
     document.getElementById("btnStart").addEventListener("click", () => {
+
       autoPlay = true;
+
       go(current, true);
+
     });
+
 
     document.getElementById("btnNext").addEventListener("click", () => {
+
       autoPlay = false;
+
       speakToken++;
+
       speechSynthesis.cancel();
+
       go(current + 1, false);
+
     });
+
 
     document.getElementById("btnPrev").addEventListener("click", () => {
+
       autoPlay = false;
+
       speakToken++;
+
       speechSynthesis.cancel();
+
       go(current - 1, false);
+
     });
 
+
     document.getElementById("btnStop").addEventListener("click", () => {
+
       autoPlay = false;
+
       speakToken++;
+
       speechSynthesis.cancel();
+
     });
+
+
+    /* ==================================
+       CARGA DE VOCES
+    ================================== */
 
     speechSynthesis.onvoiceschanged = () => {
       pickFemaleVoice();
@@ -918,62 +1188,119 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
 
     render();
 
+
     /* ==================================
        ASISTENTE VIRTUAL MINI ISS
        FUNCIONAMIENTO SIN API
     ================================== */
 
     const chatWindow = document.getElementById("chatWindow");
+
     const chatMessages = document.getElementById("chatMessages");
+
     const chatInput = document.getElementById("chatInput");
+
     const typing = document.getElementById("typing");
 
+
+    /* ABRIR CHAT */
+
     document.getElementById("chatLauncher").onclick = () => {
+
       chatWindow.classList.toggle("open");
-      chatInput.focus();
+
+      if (chatWindow.classList.contains("open")) {
+        chatInput.focus();
+      }
+
     };
+
+
+    /* CERRAR CHAT */
 
     document.getElementById("chatClose").onclick = () => {
+
       chatWindow.classList.remove("open");
+
     };
 
+
+    /* AGREGAR MENSAJES */
+
     function addMessage(text, type) {
+
       const div = document.createElement("div");
+
       div.className = "message " + type;
+
       div.textContent = text;
 
       chatMessages.appendChild(div);
+
       chatMessages.scrollTop = chatMessages.scrollHeight;
+
     }
 
+
+    /* NORMALIZAR TEXTO */
+
     function normalize(text) {
+
       return text
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "");
+
     }
 
+
+    /* ==================================
+       RESPUESTAS DEL ASISTENTE
+    ================================== */
+
     function answerQuestion(question) {
+
       const q = normalize(question);
+
       const s = SCENES[current];
+
       const isStep = s.type === "step";
+
       const currentTitle = isStep ? s.heading : sceneName();
 
+
+      /* SALUDOS */
+
       if (/^(hola|buenas|buenos dias|buenas tardes|buenas noches|que tal)/.test(q)) {
+
         return "¡Hola! Qué gusto saludarte. Soy el asistente virtual de Mini ISS Mimic. Puedo ayudarte con diseño 3D, Tinkercad, impresión 3D, laminado, archivos STL y ensamble. También puedo explicarte la escena actual con palabras más sencillas. ¿Qué duda tienes?";
+
       }
 
+
+      /* AGRADECIMIENTOS */
+
       if (q.includes("gracias")) {
+
         return "¡Con mucho gusto! Recuerda que puedes preguntarme cualquier duda sobre diseño e impresión 3D. Si algo no quedó claro, puedo explicarlo de otra manera o darte una guía paso a paso.";
+
       }
+
+
+      /* IDENTIDAD */
 
       if (
         q.includes("quien eres") ||
         q.includes("que puedes hacer") ||
         q.includes("para que sirves")
       ) {
+
         return "Soy el asistente virtual educativo de Mini ISS Mimic. Puedo ayudarte a comprender los pasos del proyecto, aprender conceptos de diseño 3D, conocer el proceso de impresión, preparar guías y aclarar dudas técnicas. Mis respuestas son orientativas y conviene verificar los parámetros con el manual de tu impresora.";
+
       }
+
+
+      /* EXPLICAR ESCENA */
 
       if (
         q.includes("explica esta escena") ||
@@ -982,17 +1309,28 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
         q.includes("explica este paso") ||
         q.includes("mas sencillo")
       ) {
+
         if (!isStep) {
-          return "Esta parte presenta el proyecto y a sus docentes responsables. En las siguientes escenas comienza el procedimiento de construcción. Puedes avanzar con el botón Siguiente para conocer cada etapa.";
+
+          if (s.type === "intro_project") {
+            return "Esta escena presenta el proyecto Mini ISS Mimic, una réplica de la Estación Espacial Internacional. En las siguientes escenas conocerás a los docentes responsables y posteriormente comenzará el procedimiento de construcción.";
+          }
+
+          return "Esta parte presenta a los docentes responsables del proyecto. Puedes avanzar con el botón Siguiente para conocer cada etapa de construcción.";
         }
 
-        return "¡Claro! Vamos a simplificar la escena: " + currentTitle +
+        return "¡Claro! Vamos a simplificar la escena: " +
+          currentTitle +
           ".\n\nEl objetivo de esta etapa es el siguiente:\n" +
           s.appDesc +
           "\n\nLos pasos que debes seguir son:\n" +
           s.steps.map((x, i) => (i + 1) + ". " + x).join("\n") +
           "\n\nLa idea principal es completar cada actividad en orden y comprobar el resultado antes de continuar.";
+
       }
+
+
+      /* TINKERCAD */
 
       if (
         q.includes("tinkercad") ||
@@ -1000,16 +1338,26 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
         q.includes("modelar") ||
         q.includes("modelado")
       ) {
+
         return "Tinkercad es una herramienta de diseño 3D que funciona desde el navegador. Permite crear objetos combinando figuras geométricas, como cubos, cilindros y esferas.\n\nGuía básica:\n1. Entra a Tinkercad e inicia sesión.\n2. Crea un nuevo Diseño 3D.\n3. Arrastra una figura al área de trabajo.\n4. Modifica sus dimensiones.\n5. Combina varias figuras para formar tu modelo.\n6. Utiliza la opción Hueco cuando quieras crear perforaciones.\n7. Agrupa las figuras cuando hayas terminado.\n8. Exporta el modelo en STL para prepararlo para impresión.\n\nPuedes abrir la plataforma aquí: https://www.tinkercad.com/";
+
       }
+
+
+      /* HUECOS */
 
       if (
         q.includes("hueco") ||
         q.includes("agujero") ||
         q.includes("perforacion")
       ) {
+
         return "En Tinkercad puedes crear un agujero utilizando una figura configurada como Hueco.\n\nGuía sencilla:\n1. Coloca la figura que servirá como perforación.\n2. Selecciona esa figura.\n3. Cambia su tipo de Sólido a Hueco.\n4. Colócala atravesando la pieza donde necesitas el agujero.\n5. Selecciona ambas figuras.\n6. Utiliza Agrupar.\n\nEl programa resta el volumen de la figura hueca al objeto sólido. Comprueba la vista del modelo para verificar que la perforación quedó en el lugar correcto.";
+
       }
+
+
+      /* CURA Y LAMINADO */
 
       if (
         q.includes("cura") ||
@@ -1017,32 +1365,60 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
         q.includes("slicing") ||
         q.includes("laminar")
       ) {
+
         return "El laminado, también llamado slicing, es el proceso que convierte un modelo 3D en instrucciones que la impresora puede seguir.\n\nGuía sencilla en Ultimaker Cura:\n1. Abre Cura.\n2. Selecciona el modelo de impresora correcto.\n3. Importa el archivo STL.\n4. Coloca y orienta la pieza sobre la plataforma.\n5. Revisa los ajustes de impresión.\n6. Configura los soportes si la geometría los necesita.\n7. Pulsa Laminar.\n8. Revisa la vista previa por capas.\n9. Guarda el archivo G-Code si la configuración es correcta.\n\nImportante: la temperatura, velocidad y demás parámetros dependen del modelo de impresora y del material. Consulta sus recomendaciones.";
+
       }
+
+
+      /* ARCHIVOS STL */
 
       if (
         q.includes("stl") ||
         q.includes("archivo 3d") ||
         q.includes("formato")
       ) {
+
         return "STL es un formato de archivo muy utilizado para guardar la geometría de modelos tridimensionales.\n\nEn este proyecto se utiliza para exportar los diseños creados en Tinkercad y después abrirlos en un programa de laminado, como Cura.\n\nRecuerda: el STL contiene la forma del objeto, pero normalmente no contiene todos los parámetros necesarios para imprimirlo. Esos ajustes se preparan en el laminador.";
+
       }
+
+
+      /* G-CODE */
 
       if (q.includes("g-code") || q.includes("gcode")) {
+
         return "El G-Code es un archivo que contiene instrucciones para que una máquina, como una impresora 3D, realice movimientos y ejecute determinadas acciones.\n\nEn el flujo de trabajo de impresión:\n1. Diseñas el modelo 3D.\n2. Lo exportas como STL.\n3. Lo abres en un laminador.\n4. Configuras los parámetros de impresión.\n5. El laminador genera el G-Code.\n6. La impresora utiliza esas instrucciones para fabricar la pieza.\n\nEs importante generar el archivo con el perfil correcto de la impresora.";
+
       }
 
-      if (q.includes("soporte") || q.includes("arbol")) {
+
+      /* SOPORTES */
+
+      if (
+        q.includes("soporte") ||
+        q.includes("arbol")
+      ) {
+
         return "Los soportes son estructuras temporales que ayudan a sostener partes del modelo que quedarían suspendidas durante la impresión.\n\nLos soportes tipo árbol tienen ramas que llegan a las zonas que necesitan apoyo. Pueden reducir el contacto con ciertas superficies, pero no siempre son la mejor opción.\n\nDespués de imprimir, normalmente se retiran con cuidado. Revisa la vista previa del laminador para comprobar dónde se colocarán.";
+
       }
+
+
+      /* IMPRESIÓN 3D */
 
       if (
         q.includes("impresion 3d") ||
         q.includes("como funciona una impresora") ||
         q.includes("imprimir en 3d")
       ) {
+
         return "La impresión 3D es un proceso de fabricación que crea objetos físicos a partir de un modelo digital.\n\nEn una impresora 3D de filamento, el proceso general es:\n1. Se crea o consigue un modelo 3D.\n2. Se exporta en un formato compatible, como STL.\n3. Se abre en un laminador.\n4. Se configuran los parámetros.\n5. Se genera el G-Code.\n6. La impresora fabrica la pieza capa por capa.\n\nEl resultado depende del diseño, el material, la configuración y el estado de la impresora.";
+
       }
+
+
+      /* FILAMENTOS */
 
       if (
         q.includes("filamento") ||
@@ -1050,107 +1426,186 @@ Estoy aquí para ayudarte a comprender los procedimientos del proyecto, resolver
         q.includes("petg") ||
         q.includes("abs")
       ) {
+
         return "El filamento es el material que algunas impresoras 3D funden y depositan para formar una pieza.\n\nAlgunos materiales comunes son:\n- PLA: suele ser sencillo de utilizar y es frecuente en proyectos educativos.\n- PETG: ofrece propiedades diferentes al PLA y puede ser útil para piezas que requieren otras características.\n- ABS: requiere mayor control de las condiciones de impresión.\n\nNo todos los materiales utilizan los mismos parámetros. Comprueba siempre las recomendaciones del fabricante del filamento y de la impresora.";
+
       }
+
+
+      /* PRIMERA CAPA */
 
       if (
         q.includes("primera capa") ||
         q.includes("no se pega") ||
         q.includes("despeg")
       ) {
+
         return "Si una pieza no se adhiere correctamente a la plataforma, conviene revisar varios aspectos:\n1. Que la superficie de impresión esté limpia.\n2. Que la plataforma esté correctamente nivelada, si tu impresora requiere nivelación.\n3. Que la distancia inicial entre boquilla y plataforma sea adecuada.\n4. Que la temperatura corresponda al material utilizado.\n5. Que el perfil de impresión sea el correcto.\n\nConsulta el manual de tu impresora antes de cambiar parámetros.";
+
       }
+
+
+      /* EXPORTAR */
 
       if (
         q.includes("exportar") ||
         q.includes("guardar el modelo")
       ) {
+
         return "Para preparar un modelo creado en Tinkercad para impresión 3D, normalmente debes exportarlo en formato STL.\n\n1. Abre tu diseño terminado.\n2. Comprueba que las figuras estén agrupadas correctamente.\n3. Selecciona Exportar.\n4. Elige el formato STL.\n5. Guarda el archivo en una carpeta que puedas localizar.\n6. Abre ese archivo desde tu laminador.\n\nDespués podrás revisar la posición y los parámetros de impresión.";
+
       }
+
+
+      /* ENSAMBLE */
 
       if (
         q.includes("ensamble") ||
         q.includes("ensamblar") ||
         q.includes("tornillo")
       ) {
+
         return "El ensamble modular consiste en unir las piezas fabricadas para formar un conjunto.\n\nEn el proyecto Mini ISS Mimic, la etapa incluye:\n1. Revisar las piezas impresas.\n2. Retirar soportes y excedentes.\n3. Limpiar y detallar las superficies con cuidado.\n4. Comprobar cómo encajan las piezas.\n5. Sujetarlas mediante los elementos de unión indicados para el proyecto.\n\nAntes de forzar una unión, comprueba la alineación y las dimensiones.";
+
       }
+
+
+      /* ESCENA ACTUAL */
 
       if (
         q.includes("escena") ||
         q.includes("paso actual") ||
         q.includes("en que paso")
       ) {
+
         return "Actualmente estás en: " + currentTitle +
           ".\n\n" +
           (isStep ? s.appDesc : "Esta es una escena de presentación del proyecto.") +
           "\n\nPuedes pedirme que explique esta parte, que prepare una guía o que aclare un concepto.";
+
       }
+
+
+      /* GUÍAS */
 
       if (
         q.includes("guia") ||
         q.includes("paso a paso") ||
         q.includes("tutorial")
       ) {
+
         if (isStep) {
+
           return "¡Claro! Te preparo una guía basada en la escena actual: " +
             currentTitle +
             ".\n\n" +
             s.steps.map((x, i) => (i + 1) + ". " + x).join("\n") +
             "\n\nConsejo: realiza un paso a la vez y revisa el resultado antes de continuar.";
+
         }
 
         return "Puedo prepararte una guía sobre diseño 3D, Tinkercad, laminado, impresión o ensamble. Dime cuál de esos temas quieres aprender y te lo organizo paso a paso.";
+
       }
 
-      if (q.includes("diferencia") || q.includes("comparar")) {
+
+      /* COMPARACIONES */
+
+      if (
+        q.includes("diferencia") ||
+        q.includes("comparar")
+      ) {
+
         return "Puedo ayudarte a comparar conceptos de diseño e impresión 3D. Por ejemplo, STL y G-Code tienen funciones diferentes: STL representa la geometría del modelo, mientras que G-Code contiene instrucciones para la máquina. Dime qué dos conceptos quieres comparar y te preparo una explicación.";
+
       }
+
+
+      /* AYUDA */
 
       if (
         q.includes("ayuda") ||
         q.includes("duda") ||
         q.includes("preguntar")
       ) {
+
         return "¡Por supuesto! Puedes preguntarme sobre cualquiera de estos temas:\n\n• Diseño y modelado 3D.\n• Tinkercad y figuras geométricas.\n• Exportación de archivos STL.\n• Laminado con Cura.\n• G-Code y soportes.\n• Materiales y filamentos.\n• Impresión 3D.\n• Ensamble de piezas.\n\nTambién puedes pedirme una guía paso a paso o una explicación más sencilla.";
+
       }
 
+
+      /* RESPUESTA GENERAL */
+
       return "Gracias por tu pregunta. Quiero ayudarte a comprenderla.\n\nPuedo ofrecerte explicaciones y guías sobre diseño 3D, Tinkercad, archivos STL, laminado, Cura, G-Code, materiales, impresión 3D y ensamble.\n\n¿Podrías decirme un poco más sobre lo que necesitas? Por ejemplo, ¿quieres conocer el concepto, aprender el procedimiento o resolver un problema específico?";
+
     }
 
-    /* ENVIAR MENSAJES */
+
+    /* ==================================
+       ENVIAR MENSAJES
+    ================================== */
+
     function sendQuestion(text) {
+
       const question = text.trim();
+
       if (!question) return;
 
       addMessage(question, "user");
+
       chatInput.value = "";
+
       typing.classList.add("show");
 
       setTimeout(() => {
+
         typing.classList.remove("show");
 
         const response = answerQuestion(question);
+
         addMessage(response, "bot");
+
       }, 650);
+
     }
 
+
+    /* BOTÓN ENVIAR */
+
     document.getElementById("sendMessage").onclick = () => {
+
       sendQuestion(chatInput.value);
+
     };
 
+
+    /* ENVIAR CON ENTER */
+
     chatInput.addEventListener("keydown", e => {
+
       if (e.key === "Enter" && !e.shiftKey) {
+
         e.preventDefault();
+
         sendQuestion(chatInput.value);
+
       }
+
     });
 
+
+    /* PREGUNTAS SUGERIDAS */
+
     document.querySelectorAll(".suggestion").forEach(button => {
+
       button.onclick = () => {
+
         sendQuestion(button.textContent);
+
       };
+
     });
+
   </script>
 
 </body>
